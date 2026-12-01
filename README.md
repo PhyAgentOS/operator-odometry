@@ -1,6 +1,32 @@
+# LiDAR-inertial odometry
+
 [English](README.md) | [简体中文](README_zh.md)
 
-# LiDAR-inertial odometry
+## Node interfaces and wiring
+
+Estimate motion from LiDAR and IMU measurements. Consumers can select the odometry pose or the transformed base pose.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `odometry` | `tick`, `finish`, `policy_command`, `point_cloud`, `imu` | `status`, `odometry_pose`, `base_pose` | sensor / caller | estimation / caller |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`odometry`)
+
+Port definitions · [interfaces.md](docs/interfaces.md) · [frames_node.py](src/odometry/frames_node.py) · [node.py](src/odometry/node.py)
+
+Example connections
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `odometry/policy_command`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/odometry/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 

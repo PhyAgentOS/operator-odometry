@@ -1,6 +1,32 @@
-[English](README.md) | 简体中文
-
 # 激光惯性里程计
+
+[English](README.md) | [简体中文](README_zh.md)
+
+## 节点接口与接线
+
+使用激光点云与 IMU 估计运动，下游可选择里程计位姿，或经外参转换后的底盘位姿。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `odometry` | `tick`, `finish`, `policy_command`, `point_cloud`, `imu` | `status`, `odometry_pose`, `base_pose` | 传感器 / 调用方 | 状态估计 / 调用方 |
+
+命令定义 · [pyproject.toml](pyproject.toml) (`odometry`)
+
+端口定义 · [interfaces.md](docs/interfaces.md) · [frames_node.py](src/odometry/frames_node.py) · [node.py](src/odometry/node.py)
+
+示例接线
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `odometry/policy_command`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [接口实现](src/odometry/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
